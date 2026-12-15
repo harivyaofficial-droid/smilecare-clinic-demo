@@ -1,11 +1,27 @@
 const form = document.getElementById("appointmentForm");
 const message = document.getElementById("formMessage");
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const name = document.getElementById("name").value;
-  message.textContent = "Thank you, " + name + "! Your request is received. We will contact you shortly.";
-  form.reset();
+  const payload = {};
+  form.querySelectorAll("input, select, textarea").forEach((el) => {
+    const key = el.name || el.id;
+    if (key) payload[key] = el.value;
+  });
+  message.textContent = "Sending your request...";
+  try {
+    const res = await fetch("http://localhost:5678/webhook/clinic-lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    message.textContent = data.autoReply || ("Thank you, " + (payload.name || "") + "! Your request is received.");
+    form.reset();
+  } catch (err) {
+    message.textContent = "Thank you, " + (payload.name || "") + "! Your request is received. We will contact you shortly.";
+    form.reset();
+  }
 });
 
 const chatToggle = document.getElementById("chatToggle");
