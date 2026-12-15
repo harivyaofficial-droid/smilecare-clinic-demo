@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmileCare Dental Clinic - Hyderabad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="#">SmileCare</a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#contact">Contact</a>
+        <a class="btn small" href="#appointment">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Dental Care in Hyderabad</p>
+        <h1>Healthy smiles, gentle care.</h1>
+        <p>Modern dental treatment with easy online appointment booking.</p>
+        <a class="btn" href="#appointment">Book Appointment</a>
+      </div>
+      <div class="hero-card">
+        <h3>Clinic Timings</h3>
+        <p>Mon - Sat: 9:00 AM - 8:00 PM</p>
+        <p>Sunday: Closed</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <h2>Our Services</h2>
+      <div class="cards">
+        <div class="card"><h3>Teeth Cleaning</h3><p>Professional scaling and polishing.</p></div>
+        <div class="card"><h3>Braces</h3><p>Metal and clear alignment options.</p></div>
+        <div class="card"><h3>Implants</h3><p>Long-lasting tooth replacement.</p></div>
+        <div class="card"><h3>Root Canal</h3><p>Comfortable pain-free treatment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="doctors" class="section alt">
+    <div class="container">
+      <h2>Our Doctors</h2>
+      <div class="cards two">
+        <div class="card"><h3>Dr. Ananya Rao</h3><p>Cosmetic and Orthodontic Specialist</p></div>
+        <div class="card"><h3>Dr. Karthik Reddy</h3><p>Implant and Root Canal Specialist</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appointment" class="section">
+    <div class="container narrow">
+      <h2>Book an Appointment</h2>
+      <form id="appointmentForm">
+        <input type="text" id="name" placeholder="Your name" required>
+        <input type="tel" id="phone" placeholder="Phone number" required>
+        <select id="service" required>
+          <option value="">Select service</option>
+          <option>Teeth Cleaning</option>
+          <option>Braces</option>
+          <option>Implants</option>
+          <option>Root Canal</option>
+        </select>
+        <button class="btn" type="submit">Request Appointment</button>
+      </form>
+      <p id="formMessage" class="message"></p>
+    </div>
+  </section>
+
+  <section id="contact" class="section alt">
+    <div class="container narrow">
+      <h2>Contact</h2>
+      <p>Demo address: Banjara Hills, Hyderabad</p>
+      <p>Demo phone: +91 90000 00000</p>
+    </div>
+  </section>
+
+  <button id="chatToggle" class="chat-toggle">Chat</button>
+  <div id="chatBox" class="chat-box hidden">
+    <div class="chat-head">SmileCare Assistant</div>
+    <div id="chatMessages" class="chat-messages">
+      <p class="bot">Hi! Ask me about timings, services or appointments.</p>
+    </div>
+    <form id="chatForm">
+      <input id="chatInput" placeholder="Type your question" autocomplete="off">
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
